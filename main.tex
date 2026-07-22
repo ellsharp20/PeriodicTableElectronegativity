@@ -1,0 +1,330 @@
+% Adapted from https://texample.net/tikz/examples/periodic-table-of-chemical-elements.
+\documentclass[tikz,border=5mm]{standalone}
+\usetikzlibrary{shapes,calc}
+\usepackage{fontspec}
+\usepackage{pgf}
+
+\begin{document}
+
+\newcommand{\ElemLabel}[4]{
+  \begin{minipage}{2.2cm}
+    \centering
+      {\textbf {#1} \hfill #2}%
+      \linebreak \linebreak
+      {\textbf{#3}}%
+      \linebreak \linebreak
+      {{#4}}
+  \end{minipage}
+}
+
+\newcommand{\ENLabel}[3]{
+  \begin{minipage}{2.2cm}
+    \centering
+      {\textbf{\huge{#1}}  
+      \linebreak \linebreak
+      {\textbf{\huge{#2}}}%
+      \linebreak \linebreak
+      {{#3}}
+      }
+  \end{minipage}
+  }
+
+\newcommand{\ENElem}[3]{\ENLabel{#1}{#2}{#3}}
+
+
+\begin{tikzpicture}\setmainfont{Arial}
+  % Element Styles
+
+  \tikzstyle{Element} = [ElementFill,
+    minimum width=2.5cm, minimum height=2.5cm, node distance=2.75cm]
+
+ \tikzstyle{ElementFill} = [fill=yellow!15]
+
+%%% Group 1 - IA
+  \node[Element, fill=cyan!0] (Origin) {\ENElem{}{}{}};
+  
+  \node[below of=Origin, Element, fill=cyan!61] (Li) {\ENElem{0.98}{Li}{Lithium}};
+  
+  \node[below of=Li, Element, fill=cyan!64] (Na) {\ENElem{0.93}{Na}{Sodium}};
+  
+  \node[below of=Na, Element, fill=cyan!69] (K) {\ENElem{0.25}{K}{Potassium}};
+  
+  \node[below of=K, Element, fill=cyan!69] (Rb) {\ENElem{0.82}{Rb}{Rubidium}};
+  
+  \node[below of=Rb, Element, fill=cyan!71] (Cs) {\ENElem{0.79}{Cs}{Caesium}};
+  
+  \node[below of=Cs, Element, fill=cyan!75] (Fr) {\ENElem{0.7}{Fr}{Francium}};
+
+%%% Group 2 - IIA
+  \node[right of=Li, Element, fill=cyan!34] (Be) {\ENElem{1.57}{Be}{Beryllium}};
+  
+  \node[below of=Be, Element, fill=cyan!45] (Mg) {\ENElem{1.31}{Mg}{Magnesium}};
+  
+  \node[below of=Mg, Element, fill=cyan!60] (Ca) {\ENElem{1.0}{Ca}{Calcium}};
+  
+  \node[below of=Ca, Element, fill=cyan!63] (Sr) {\ENElem{0.95}{Sr}{Strontium}};
+  
+  \node[below of=Sr, Element, fill=cyan!65] (Ba) {\ENElem{0.89}{Ba}{Barium}};
+  
+  \node[below of=Ba, Element, fill=cyan!65] (Ra) {\ENElem{0.9}{Ra}{Radium}};
+
+%%% Group 3 - IIIB
+  \node[right of=Ca, Element, fill=cyan!42] (Sc) {\ENElem{1.36}{Sc}{Scandium}};
+  
+  \node[below of=Sc, Element, fill=cyan!49] (Y) {\ENElem{1.22}{Y}{Yttrium}};
+  
+  \node[below of=Y, Element, fill=cyan!35] (LaLu) {\ENElem{57-71}{}{La-Lu}{Lanthanide}};
+  
+  \node[right of=Ra, Element, fill=cyan!35] (AcLr) {\ENElem{89-103}{}{Ac-Lr}{Actinide}};
+
+
+%%% Group 4 - IVB
+  \node[right of=Sc, Element, fill=cyan!33] (Ti) {\ENElem{1.54}{Ti}{Titanium}};
+  
+  \node[below of=Ti, Element, fill=cyan!43] (Zr) {\ENElem{1.33}{Zr}{Zirconium}};
+  
+  \node[below of=Zr, Element, fill=cyan!45] (Hf) {\ENElem{1.3}{Hf}{Hafnium}};
+  
+  \node[below of=Hf, Element, fill=black!10] (Rf) {\ENElem{NA}{Rf}{Rutherfordium}};
+
+%%% Group 5 - VB
+  \node[right of=Ti, Element, fill=cyan!68] (V) {\ENElem{1.63}{V}{Vanadium}};
+  
+  \node[below of=V, Element, fill=cyan!70] (Nb) {\ENElem{1.6}{Nb}{Niobium}};
+  
+  \node[below of=Nb, Element, fill=cyan!35] (Ta) {\ENElem{1.5}{Ta}{Tantalum}};
+  
+  \node[below of=Ta, Element, fill=black!10] (Db) {\ENElem{NA}{Db}{Dubnium}};
+
+%%% Group 6 - VIB
+  \node[right of=V, Element, fill=cyan!35] (Cr) {\ENElem{1.66}{Cr}{Chromium}};
+  
+  \node[below of=Cr, Element, fill=cyan!35] (Mo) {\ENElem{2.16}{Mo}{Molybdenum}};
+  
+  \node[below of=Mo, Element, fill=red!4] (W) {\ENElem{2.36}{W}{Tungsten}};
+  
+  \node[below of=W, Element, fill=black!10] (Sg) {\ENElem{NA}{Sg}{Seaborgium}};
+
+%%% Group 7 - VIIB
+  \node[right of=Cr, Element, fill=cyan!38] (Mn) {\ENElem{1.55}{Mn}{Manganese}};
+  
+  \node[below of=Mn, Element, fill=cyan!15] (Tc) {\ENElem{1.9}{Tc}{Technetium}};
+  
+  \node[below of=Tc, Element, fill=cyan!15] (Re) {\ENElem{1.9}{Re}{Rhenium}};
+  
+  \node[below of=Re, Element, fill=cyan!35] (Bh) {\ENElem{NA}{Bh}{Bohrium}};
+
+%%% Group 8 - VIIIB
+  \node[right of=Mn, Element, fill=cyan!19] (Fe) {\ENElem{1.83}{Fe}{Iron}};
+  
+  \node[below of=Fe, Element, fill=cyan!2] (Ru) {\ENElem{2.2}{Ru}{Ruthenium}};
+  
+  \node[below of=Ru, Element, fill=cyan!2] (Os) {\ENElem{2.2}{Os}{Osmium}};
+  
+  \node[below of=Os, Element, fill=cyan!35] (Hs) {\ENElem{NA}{Hs}{Hassium}};
+
+
+%%%%%
+%%%%
+%%% Below here still needs to completed
+%%%%
+%%%%%
+
+  % Group 9 - VIIIB
+  \node[right of=Fe, Element, fill=cyan!35] (Co) {\ENElem{27}{58.933}{Co}{Cobalt}};
+  
+  \node[below of=Co, Element, fill=cyan!35] (Rh) {\ENElem{45}{102.91}{Rh}{Rhodium}};
+  
+  \node[below of=Rh, Element, fill=cyan!35] (Ir) {\ENElem{77}{192.22}{Ir}{Iridium}};
+  
+  \node[below of=Ir, Element, fill=cyan!35] (Mt) {\ENElem{109}{268}{Mt}{Meitnerium}};
+
+%%% Group 10 - VIIIB
+  \node[right of=Co, Element, fill=cyan!35] (Ni) {\ENElem{28}{58.693}{Ni}{Nickel}};
+  
+  \node[below of=Ni, Element, fill=cyan!35] (Pd) {\ENElem{46}{106.42}{Pd}{Palladium}};
+  
+  \node[below of=Pd, Element, fill=cyan!35] (Pt) {\ENElem{78}{195.08}{Pt}{Platinum}};
+  
+  \node[below of=Pt, Element, fill=cyan!35] (Ds) {\ENElem{110}{281}{Ds}{Darmstadtium}};
+
+%%% Group 11 - IB
+  \node[right of=Ni, Element, fill=cyan!35] (Cu) {\ENElem{29}{63.546}{Cu}{Copper}};
+  
+  \node[below of=Cu, Element, fill=cyan!35] (Ag) {\ENElem{47}{107.87}{Ag}{Silver}};
+  
+  \node[below of=Ag, Element, fill=cyan!35] (Au) {\ENElem{79}{196.97}{Au}{Gold}};
+  
+  \node[below of=Au, Element, fill=cyan!35] (Rg) {\ENElem{111}{280}{Rg}{Roentgenium}};
+
+%%% Group 12 - IIB
+  \node[right of=Cu, Element, fill=cyan!35] (Zn) {\ENElem{30}{65.39}{Zn}{Zinc}};
+  
+  \node[below of=Zn, Element, fill=cyan!35] (Cd) {\ENElem{48}{112.41}{Cd}{Cadmium}};
+  
+  \node[below of=Cd, Element, fill=cyan!35] (Hg) {\ENElem{80}{200.59}{Hg}{Mercury}};
+  
+  \node[below of=Hg, Element, fill=cyan!35] (Uub) {\ENElem{112}{285}{Uub}{Ununbium}};
+
+%%% Group 13 - IIIA
+  \node[right of=Zn, Element, fill=cyan!35] (Ga) {\ENElem{31}{69.723}{Ga}{Gallium}};
+  
+  \node[above of=Ga, Element, fill=cyan!35] (Al) {\ENElem{13}{26.982}{Al}{Aluminium}};
+  
+  \node[above of=Al, Element, fill=cyan!35] (B) {\ENElem{5}{10.811}{B}{Boron}};
+  
+  \node[below of=Ga, Element, fill=cyan!35] (In) {\ENElem{49}{114.82}{In}{Indium}};
+  
+  \node[below of=In, Element, fill=cyan!35] (Tl) {\ENElem{81}{204.38}{Tl}{Thallium}};
+
+%%% Group 14 - IVA
+  \node[right of=B, Element, fill=cyan!35] (C) {\ENElem{6}{12.011}{C}{Carbon}};
+
+  \node[above of=C, Element, fill=cyan!5] (H) {\ENElem{2.2}{H}{Hydrogen}}
+  
+  \node[below of=C, Element, fill=cyan!35] (Si) {\ENElem{14}{28.086}{Si}{Silicon}};
+  
+  \node[below of=Si, Element, fill=cyan!35] (Ge) {\ENElem{32}{72.64}{Ge}{Germanium}};
+  
+  \node[below of=Ge, Element, fill=cyan!35] (Sn) {\ENElem{50}{118.71}{Sn}{Tin}};
+  
+  \node[below of=Sn, Element, fill=cyan!35] (Pb) {\ENElem{82}{207.2}{Pb}{Lead}};
+
+%%% Group 15 - VA
+  \node[right of=C, Element, fill=cyan!35] (N) {\ENElem{7}{14.007}{N}{Nitrogen}};
+  
+  \node[below of=N, Element, fill=cyan!35] (P) {\ENElem{15}{30.974}{P}{Phosphorus}};
+  
+  \node[below of=P, Element, fill=cyan!35] (As) {\ENElem{33}{74.922}{As}{Arsenic}};
+  
+  \node[below of=As, Element, fill=cyan!35] (Sb) {\ENElem{51}{121.76}{Sb}{Antimony}};
+  
+  \node[below of=Sb, Element, fill=cyan!35] (Bi) {\ENElem{83}{208.98}{Bi}{Bismuth}};
+
+%%% Group 16 - VIA
+  \node[right of=N, Element, fill=cyan!35] (O) {\ENElem{8}{15.999}{O}{Oxygen}};
+  
+  \node[below of=O, Element, fill=cyan!35] (S) {\ENElem{16}{32.065}{S}{Sulphur}};
+  
+  \node[below of=S, Element, fill=cyan!35] (Se) {\ENElem{34}{78.96}{Se}{Selenium}};
+  
+  \node[below of=Se, Element, fill=cyan!35] (Te) {\ENElem{52}{127.6}{Te}{Tellurium}};
+  
+  \node[below of=Te, Element, fill=cyan!35] (Po) {\ENElem{84}{209}{Po}{Polonium}};
+
+%%% Group 17 - VIIA
+  \node[right of=O, Element, fill=cyan!35] (F) {\ENElem{9}{18.998}{F}{Fluorine}};
+  
+  \node[below of=F, Element, fill=cyan!35] (Cl) {\ENElem{17}{35.453}{Cl}{Chlorine}};
+  
+  \node[below of=Cl, Element, fill=cyan!35] (Br) {\ENElem{35}{79.904}{Br}{Bromine}};
+  
+  \node[below of=Br, Element, fill=cyan!35] (I) {\ENElem{53}{126.9}{I}{Iodine}};
+  
+  \node[below of=I, Element, fill=cyan!35] (At) {\ENElem{85}{210}{At}{Astatine}};
+
+
+%%% Group 18 - VIIIA
+  \node[right of=F, Element, fill=cyan!35] (Ne) {\ENElem{10}{20.180}{Ne}{Neon}};
+  
+  \node[above of=Ne, Element, fill=cyan!35] (He) {\ENElem{2}{4.0025}{He}{Helium}};
+  
+  \node[below of=Ne, Element, fill=cyan!35] (Ar) {\ENElem{18}{39.948}{Ar}{Argon}};
+  
+  \node[below of=Ar, Element, fill=cyan!35] (Kr) {\ENElem{36}{83.8}{Kr}{Krypton}};
+  
+  \node[below of=Kr, Element, fill=cyan!35] (Xe) {\ENElem{54}{131.29}{Xe}{Xenon}};
+  
+  \node[below of=Xe, Element, fill=cyan!35] (Rn) {\ENElem{86}{222}{Rn}{Radon}};
+
+
+
+
+%%% Lanthanide
+  \node[below of=Rf, Element, fill=cyan!35, yshift=-1cm] (La) {\ENElem{57}{138.91}{La}{Lanthanum}};
+
+  \node[right of=La, Element, fill=cyan!35] (Ce) {\ENElem{58}{140.12}{Ce}{Cerium}};
+  
+  \node[right of=Ce, Element, fill=cyan!35] (Pr) {\ENElem{59}{140.91}{Pr}{Praseodymium}};
+  
+  \node[right of=Pr, Element, fill=cyan!35] (Nd) {\ENElem{60}{144.24}{Nd}{Neodymium}};
+  
+  \node[right of=Nd, Element, fill=cyan!35] (Pm) {\ENElem{61}{145}{Pm}{Promethium}};
+  
+  \node[right of=Pm, Element, fill=cyan!35] (Sm) {\ENElem{62}{150.36}{Sm}{Samarium}};
+  
+  \node[right of=Sm, Element, fill=cyan!35] (Eu) {\ENElem{63}{151.96}{Eu}{Europium}};
+  
+  \node[right of=Eu, Element, fill=cyan!35] (Gd) {\ENElem{64}{157.25}{Gd}{Gadolinium}};
+  
+  \node[right of=Gd, Element, fill=cyan!35] (Tb) {\ENElem{65}{158.93}{Tb}{Terbium}};
+  
+  \node[right of=Tb, Element, fill=cyan!35] (Dy) {\ENElem{66}{162.50}{Dy}{Dysprosium}};
+  
+  \node[right of=Dy, Element, fill=cyan!35] (Ho) {\ENElem{67}{164.93}{Ho}{Holmium}};
+  
+  \node[right of=Ho, Element, fill=cyan!35] (Er) {\ENElem{68}{167.26}{Er}{Erbium}};
+  
+  \node[right of=Er, Element, fill=cyan!35] (Tm) {\ENElem{69}{168.93}{Tm}{Thulium}};
+  
+  \node[right of=Tm, Element, fill=cyan!35] (Yb) {\ENElem{70}{173.04}{Yb}{Ytterbium}};
+  
+  \node[right of=Yb, Element, fill=cyan!35] (Lu) {\ENElem{71}{174.97}{Lu}{Lutetium}};
+
+% Actinide
+  \node[below of=La, Element, fill=cyan!35, yshift=-1cm] (Ac) {\ENElem{89}{227}{Ac}{Actinium}};
+  
+  \node[right of=Ac, Element, fill=cyan!35] (Th) {\ENElem{90}{232.04}{Th}{Thorium}};
+  
+  \node[right of=Th, Element, fill=cyan!35] (Pa) {\ENElem{91}{231.04}{Pa}{Protactinium}};
+  
+  \node[right of=Pa, Element, fill=cyan!35] (U) {\ENElem{92}{238.03}{U}{Uranium}};
+  
+  \node[right of=U, Element, fill=cyan!35] (Np) {\ENElem{93}{237}{Np}{Neptunium}};
+  
+  \node[right of=Np, Element, fill=cyan!35] (Pu) {\ENElem{94}{244}{Pu}{Plutonium}};
+  
+  \node[right of=Pu, Element, fill=cyan!35] (Am) {\ENElem{95}{243}{Am}{Americium}};
+  
+  \node[right of=Am, Element, fill=cyan!35] (Cm) {\ENElem{96}{247}{Cm}{Curium}};
+  
+  \node[right of=Cm, Element, fill=cyan!35] (Bk) {\ENElem{97}{247}{Bk}{Berkelium}};
+  
+  \node[right of=Bk, Element, fill=cyan!35] (Cf) {\ENElem{98}{251}{Cf}{Californium}};
+  
+  \node[right of=Cf, Element, fill=cyan!35] (Es) {\ENElem{99}{252}{Es}{Einsteinium}};
+  
+  \node[right of=Es, Element, fill=cyan!35] (Fm) {\ENElem{100}{257}{Fm}{Fermium}};
+  
+  \node[right of=Fm, Element, fill=cyan!35] (Md) {\ENElem{101}{258}{Md}{Mendelevium}};
+  
+  \node[right of=Md, Element, fill=cyan!35] (No) {\ENElem{102}{259}{No}{Nobelium}};
+  
+  \node[right of=No, Element, fill=cyan!35] (Lr) {\ENElem{103}{262}{Lr}{Lawrencium}};
+
+
+
+  %%% Draw dotted lines connecting Lanthanide breakout to main table
+  \draw[thick,dotted] (Ba.north east) -- (La.north west)
+        (Ba.south east) -- (La.south west);
+ %% Draw dotted lines connecting Actinide breakout to main table
+  \draw[thick,dotted] (Ra.north east) -- (Ac.north west)
+       (Ra.south east) -- (Ac.south west);
+%%
+%%%
+%%% Creating a legend
+%% \fill[Fill_variable](location) shape 
+%% +(x_length, y_length) %% Both followed by em 
+%% node[side, y-shift] %% Where to put text
+%% (variable name for this object
+%% {the text you want here}
+
+
+
+  % Diagram Title
+  \node at (17, 1.5) [scale=1.7, font={\sffamily\Huge\bfseries}]
+    {Periodic Table of Elements};
+
+\end{tikzpicture}
+
+\end{document}
